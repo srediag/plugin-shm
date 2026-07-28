@@ -1,0 +1,7 @@
+// Root: .markdownlint.json
+{
+  "default": true,       // enable all rules by default
+  "MD013": false,
+  "MD024": false         // disable "no-duplicate-heading" everywhere
+}
+

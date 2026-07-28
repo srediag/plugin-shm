@@ -1,0 +1,62 @@
+# .golangci.yml — for golangci-lint v2.1.5
+version: "2"
+
+run:
+  # overall timeout for all checks
+  timeout: 5m                             # :contentReference[oaicite:3]{index=3}
+  # include *_test.go files
+  tests: true                             # :contentReference[oaicite:4]{index=4}
+  # force Go tools to not update go.mod
+  modules-download-mode: readonly         # :contentReference[oaicite:5]{index=5}
+  # Go version to validate against
+  go: "1.24"                              # :contentReference[oaicite:6]{index=6}
+  # allow multiple instances in parallel
+  allow-parallel-runners: true            # :contentReference[oaicite:7]{index=7}
+  # exit code when issues are found
+  issues-exit-code: 1                     # :contentReference[oaicite:8]{index=8}
+
+linters:
+  # disable all linters by default…
+  default: none                           # 
+  # …then explicitly enable these
+  enable:
+    - errcheck
+    - govet
+    - ineffassign
+    - staticcheck
+  #  - unused                               # :contentReference[oaicite:9]{index=9}
+
+  # per-linter configuration
+  settings:
+    govet:
+      # check for variable shadowing
+      enable:
+        - shadow                          # 
+    misspell:
+      # use US English
+      locale: US                          # 
+
+  # file and directory exclusions (replaces run.skip-*)
+  exclusions:
+    paths:
+      - pkg/shmipc-go                     # :contentReference[oaicite:10]{index=10}
+      - ".*_test\\.go$"                   # :contentReference[oaicite:11]{index=11}
+      - ".*\\.pb\\.go$"                   # :contentReference[oaicite:12]{index=12}
+      - ".*\\.gen\\.go$"                  # :contentReference[oaicite:13]{index=13}
+
+    rules:
+      # within tests, skip gosec findings
+      - path: "_test\\.go$"
+        linters:
+          - gosec                          # :contentReference[oaicite:14]{index=14}
+
+formatters:
+  # similarly, disable all formatters then opt into these
+  enable:
+    - gofmt
+    - goimports                           # :contentReference[oaicite:15]{index=15}
+
+issues:
+  # keep issue counts unlimited
+  max-issues-per-linter: 0               # :contentReference[oaicite:16]{index=16}
+  max-same-issues: 0                     # :contentReference[oaicite:17]{index=17}

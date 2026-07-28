@@ -1,0 +1,26 @@
+{
+  // Disable all file watching/indexing for shmipc-go
+  "files.watcherExclude": {
+    "**/pkg/shmipc-go/**": true
+  },
+  "files.exclude": {
+    "**/pkg/shmipc-go/**": false
+  },
+
+  // Disable Go language features for shmipc-go
+  "go.buildFlags": ["-tags=!shmipc_go"],
+  "go.lintTool": "golangci-lint",
+  "go.lintFlags": ["--exclude-dir=pkg/shmipc-go"],
+
+  // Disable editor suggestions/validations for shmipc-go
+  "editor.formatOnSave": true,
+  "[go]": {
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "golang.go"
+  },
+
+  // Disable other language features for shmipc-go
+  "files.associations": {
+    "**/pkg/shmipc-go/**": "plaintext"
+  }
+}
