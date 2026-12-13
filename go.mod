@@ -1,7 +1,8 @@
 module github.com/srediag/plugin-shm
 
-go 1.24
+go 1.26.5
 
+toolchain go1.26.5
 require (
 	github.com/orcaman/concurrent-map/v2 v2.0.1
 	github.com/prometheus/client_golang v1.22.0
